@@ -137,7 +137,18 @@ async function askGemini(text, history, searchContext, timeoutMs) {
         "x-goog-api-key": key
       },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        
+systemInstruction: {
+  parts: [{
+    text: SYSTEM_PROMPT + "\nТекущая дата по московскому времени: " +
+      new Intl.DateTimeFormat("ru-RU", {
+        timeZone: "Europe/Moscow",
+        dateStyle: "long"
+      }).format(new Date()) +
+      ". Учитывай эту дату при ответах."
+  }]
+},
+
         contents,
         generationConfig: {
           temperature: 0.5,
