@@ -5,10 +5,10 @@ const MAX_HISTORY_MESSAGE_CHARS = 1200;
 const MAX_ALICE_TEXT = 1024;
 const MAX_SESSION_BYTES = 950;
 const TOTAL_RESPONSE_BUDGET_MS = 4000;
-const SERPER_TIMEOUT_MS = 1800;
+const SERPER_TIMEOUT_MS = 2700;
 const GEMINI_TIMEOUT_MS = 3500;
 const RESPONSE_RESERVE_MS = 200;
-const MIN_GEMINI_BUDGET_MS = 2000;
+const MIN_GEMINI_BUDGET_MS = 1100;
 
 const SYSTEM_PROMPT = [
   "Ты — Василий, полезный голосовой помощник в навыке Яндекс Алисы.",
