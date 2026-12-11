@@ -241,7 +241,25 @@ function errorForUser(error, searchContext) {
 export default async function handler(req, res) {
   if (req.method === "GET") return res.status(200).json({ ok: true, service: "alice-gemini-serper", message: "Webhook is ready. Yandex Dialogs should send POST requests to /api." });
   if (req.method !== "POST") { res.setHeader("Allow", "GET, POST"); return res.status(405).json({ error: "Method not allowed" }); }
-  console.info("Webhook probe", req.query?.probe === "1");
+  
+const expected = process.env.WEBHOOK_SECRET;
+const token = req.query?.token;
+
+if (!expected || !/^[0-9a-f]{64}$/.test(expected)) {
+  return res.status(503).json({ error: "Service unavailable" });
+}
+
+const { timingSafeEqual } = await import("node:crypto");
+
+if (
+  typeof token !== "string" ||
+  !/^[0-9a-f]{64}$/.test(token) ||
+  !timingSafeEqual(Buffer.from(token), Buffer.from(expected))
+) {
+  console.warn("Webhook access denied");
+  return res.status(401).json({ error: "Unauthorized" });
+}
+
   const startedAt = Date.now();
   const remainingMs = () => TOTAL_RESPONSE_BUDGET_MS - (Date.now() - startedAt);
   const body = req.body && typeof req.body === "object" ? req.body : {};
