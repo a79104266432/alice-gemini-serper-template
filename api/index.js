@@ -241,6 +241,7 @@ function errorForUser(error, searchContext) {
 export default async function handler(req, res) {
   if (req.method === "GET") return res.status(200).json({ ok: true, service: "alice-gemini-serper", message: "Webhook is ready. Yandex Dialogs should send POST requests to /api." });
   if (req.method !== "POST") { res.setHeader("Allow", "GET, POST"); return res.status(405).json({ error: "Method not allowed" }); }
+  console.info("Webhook probe", req.query?.probe === "1");
   const startedAt = Date.now();
   const remainingMs = () => TOTAL_RESPONSE_BUDGET_MS - (Date.now() - startedAt);
   const body = req.body && typeof req.body === "object" ? req.body : {};
